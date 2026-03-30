@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KING Travels - Bus Ticket Booking</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="colour.css">
+    <style>
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        .hero .overlay {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .featured-routes {
+            background-color: #f8f9fa;
+        }
+        .featured-routes .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-left: 5px solid #d32f2f;
+            background-color: white;
+        }
+        .featured-routes .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(211, 47, 47, 0.2);
+        }
+        .bus-listing .card {
+            margin-bottom: 1rem;
+        }
+        .filters {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 2rem 0;
+        }
+        .navbar-brand img {
+            height: 40px;
+        }
+        .nav-link.active {
+            color: #d32f2f !important;
+            font-weight: bold;
+        }
+        .section {
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .amenities i {
+            margin-right: 8px;
+            color: #666;
+        }
+        .payment-option.active {
+            background-color: #007bff !important;
+            color: white !important;
+            border-color: #007bff !important;
+        }
+        @keyframes checkmarkPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="loginToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-check-circle me-2"></i>Login Successful! Welcome back, King Traveler.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+        <div id="authToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header bg-success text-white">
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+    
+     <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-crown me-2" style="font-size: 1.5rem; color: #d32f2f;"></i>
+                <span class="fw-bold">King Travels</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#manage">Manage Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#offers">Offers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#refund">Refund Status</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                 <div class="dropdown">
+  <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+    <i class="bi bi-person-circle"></i> My Account
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#manage">My Bookings</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item text-danger" href="#" onclick="location.reload()">Logout</a></li>
+  </ul>
+</div>   
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#manage"><i class="fas fa-ticket-alt me-2"></i>My Bookings</a></li>
+                            <li><a class="dropdown-item" href="#profile"><i class="fas fa-user-edit me-2"></i>Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline-light me-2" id="loginBtn" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                    <button class="btn btn-outline-light" id="signupBtn" data-bs-toggle="modal" data-bs-target="#signupModal">Signup</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login to King Travels</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <a href="#" class="text-decoration-none">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn w-100" style="background-color: #d32f2f; color: white;">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="signupModalLabel">Sign Up for King Travels</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupMobile" class="form-label">Mobile Number</label>
+                            <input type="tel" class="form-control" id="signupMobile" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required>
+                        </div>
+                        <button type="submit" class="btn w-100" style="background-color: #d32f2f; color: white;">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- E-Ticket Modal -->
+    <div class="modal fade" id="ticketModal" tabindex="-1" aria-labelledby="ticketModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="ticketModalLabel">Your E-Ticket</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ticket-preview" style="border: 2px solid #d32f2f; padding: 20px; background: #f9f9f9;">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h4>King Travels</h4>
+                                <p><strong>PNR:</strong> <span id="ticketPnr">KT123456789</span></p>
+                                <p><strong>Passenger:</strong> <span id="ticketPassenger">John Doe</span></p>
+                                <p><strong>Bus:</strong> <span id="ticketBus">King Express AC</span></p>
+                                <p><strong>From:</strong> <span id="ticketFrom">Chennai</span> <strong>To:</strong> <span id="ticketTo">Bangalore</span></p>
+                                <p><strong>Date:</strong> <span id="ticketDate">30-Mar-2026</span></p>
+                                <p><strong>Time:</strong> <span id="ticketTime">08:00 AM - 02:00 PM</span></p>
+                                <p><strong>Seat:</strong> <span id="ticketSeat">A1</span></p>
+                                <p><strong>Amount:</strong> ₹<span id="ticketAmount">600</span></p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <img src="https://via.placeholder.com/150x150?text=QR+Code" alt="QR Code" style="max-width: 100%;">
+                                <p class="mt-2">Scan to verify</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn" style="background-color: #d32f2f; color: white;" onclick="printTicket()">Print Ticket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seat Selection Modal -->
+    <div class="modal fade" id="seatModal" tabindex="-1" aria-labelledby="seatModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="seatModalLabel">Select Your Seats</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h6>Lower Deck (2x1 Seating)</h6>
+                            <div class="seat-grid" id="lowerDeckGrid"></div>
+                            <h6 class="mt-3">Upper Deck (2x1 Sleeper)</h6>
+                            <div class="seat-grid" id="upperDeckGrid"></div>
+                            <div class="mt-3">
+                                <div class="text-center mb-3" style="font-size: 2rem;">
+                                    <i class="fas fa-user-tie" style="color: #333;"></i> Driver
+                                </div>
+                                <h6>Legend:</h6>
+                                <div class="d-flex gap-3 flex-wrap">
+                                    <div><span class="seat seat-standard me-1"></span> Standard</div>
+                                    <div><span class="seat seat-ladies me-1"></span> Ladies</div>
+                                    <div><span class="seat seat-senior me-1"></span> Senior Citizen</div>
+                                    <div><span class="seat selected me-1"></span> Selected</div>
+                                    <div><span class="seat occupied me-1"></span> Occupied</div>
+                                </div>
+                                <small class="text-muted mt-1">Upper deck seats are sleepers (longer)</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="booking-summary" id="bookingSummary">
+                                <h6>Booking Summary</h6>
+                                <p>Bus: <span id="summaryBus"></span></p>
+                                <p>Seats: <span id="summarySeats">None</span></p>
+                                <p>Total Price: ₹<span id="summaryPrice">0</span></p>
+                                <button class="btn w-100" style="background-color: #d32f2f; color: white;" id="confirmBooking">Confirm Booking</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Passenger Details Modal -->
+    <div class="modal fade" id="passengerModal" tabindex="-1" aria-labelledby="passengerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="passengerModalLabel"><i class="fas fa-user me-2"></i>Passenger Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="passengerForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="passengerName" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="passengerName" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="passengerAge" class="form-label">Age *</label>
+                                <input type="number" class="form-control" id="passengerAge" min="1" max="100" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="passengerGender" class="form-label">Gender *</label>
+                                <select class="form-select" id="passengerGender" required>
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="passengerEmail" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="passengerEmail" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="passengerMobile" class="form-label">Mobile Number *</label>
+                                <input type="tel" class="form-control" id="passengerMobile" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="passengerDate" class="form-label">Journey Date *</label>
+                                <input type="date" class="form-control" id="passengerDate" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="boardingPoint" class="form-label">Boarding Point *</label>
+                                <select class="form-select" id="boardingPoint" required>
+                                    <option value="">Select Boarding Point</option>
+                                    <option value="Main Bus Stand">Main Bus Stand</option>
+                                    <option value="Koyambedu">Koyambedu</option>
+                                    <option value="Ashok Pillar">Ashok Pillar</option>
+                                    <option value="Guindy">Guindy</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="droppingPoint" class="form-label">Dropping Point *</label>
+                                <select class="form-select" id="droppingPoint" required>
+                                    <option value="">Select Dropping Point</option>
+                                    <option value="Majestic">Majestic</option>
+                                    <option value="Electronic City">Electronic City</option>
+                                    <option value="Silk Board">Silk Board</option>
+                                    <option value="Hebbal">Hebbal</option>
+                                </select>
+                            </div>
+
+                        </div>
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <h6>Booking Summary</h6>
+                            <p class="mb-1"><strong>Bus:</strong> <span id="summaryBusName"></span></p>
+                            <p class="mb-1"><strong>Route:</strong> <span id="summaryRoute"></span></p>
+                            <p class="mb-1"><strong>Date:</strong> <span id="summaryDate"></span></p>
+                            <p class="mb-1"><strong>Seats:</strong> <span id="summarySeatsList"></span></p>
+                            <p class="mb-1"><strong>Total Amount:</strong> ₹<span id="summaryTotal"></span></p>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Back</button>
+                    <button type="button" class="btn btn-primary" id="proceedToPayment">Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Gateway Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="paymentModalLabel"><i class="fas fa-credit-card me-2"></i>Payment Gateway</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <h6>Total Amount: ₹<span id="paymentTotalAmount"></span></h6>
+                        <small class="text-muted">Base Fare + 5% GST</small>
+                    </div>
+
+                    <!-- UPI Options -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Pay using UPI</h6>
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <button class="btn btn-outline-primary w-100 payment-option" data-method="gpay">
+                                    <i class="fab fa-google-pay fa-2x mb-2"></i><br>
+                                    <small>Google Pay</small>
+                                </button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-primary w-100 payment-option" data-method="phonepe">
+                                    <i class="fas fa-mobile-alt fa-2x mb-2"></i><br>
+                                    <small>PhonePe</small>
+                                </button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-primary w-100 payment-option" data-method="paytm">
+                                    <i class="fas fa-wallet fa-2x mb-2"></i><br>
+                                    <small>Paytm</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Options -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Pay using Card</h6>
+                        <div class="card border">
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="cardNumber" class="form-label">Card Number</label>
+                                        <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="cardExpiry" class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control" id="cardExpiry" placeholder="MM/YY">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="cardCVV" class="form-label">CVV</label>
+                                        <input type="text" class="form-control" id="cardCVV" placeholder="123" maxlength="3">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="button" class="btn btn-success btn-lg" id="payNowBtn">
+                            <span class="spinner-border spinner-border-sm d-none" id="paymentSpinner" role="status" aria-hidden="true"></span>
+                            Pay ₹<span id="payAmount"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="successModalLabel"><i class="fas fa-check-circle me-2"></i>Ticket Booked Successfully!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div style="font-size: 3rem; color: #28a745; margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <p id="successMessage">Your booking is complete.</p>
+                    <div id="ticket-print-area" style="border: 2px solid #d32f2f; padding: 20px; background: #f9f9f9; margin: 20px 0;">
+                        <div class="text-center mb-3">
+                            <h4 style="color: #d32f2f;">King Travels</h4>
+                            <p>Official E-Ticket</p>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <p><strong>PNR:</strong> <span id="ticketPnrDisplay"></span></p>
+                                <p><strong>Passenger:</strong> <span id="ticketPassengerDisplay"></span></p>
+                                <p><strong>Age/Gender:</strong> <span id="ticketAgeGenderDisplay"></span></p>
+                                <p><strong>Email:</strong> <span id="ticketEmailDisplay"></span></p>
+                                <p><strong>Mobile:</strong> <span id="ticketMobileDisplay"></span></p>
+                                <p><strong>Bus:</strong> <span id="ticketBusDisplay"></span></p>
+                                <p><strong>From:</strong> <span id="ticketFromDisplay"></span> <strong>To:</strong> <span id="ticketToDisplay"></span></p>
+                                <p><strong>Boarding:</strong> <span id="ticketBoardingDisplay"></span></p>
+                                <p><strong>Dropping:</strong> <span id="ticketDroppingDisplay"></span></p>
+                                <p><strong>Date:</strong> <span id="ticketDateDisplay"></span></p>
+                                <p><strong>Time:</strong> <span id="ticketTimeDisplay"></span></p>
+                                <p><strong>Seat:</strong> <span id="ticketSeatDisplay"></span></p>
+                                <p><strong>Amount:</strong> ₹<span id="ticketAmountDisplay"></span></p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <img id="qrCodeImage" src="" alt="QR Code" style="max-width: 100%;">
+                                <p class="mt-2" style="text-align: center;">Scan to verify</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary me-2" onclick="downloadTicketPDF()"><i class="fas fa-download me-2"></i>Download Ticket</button>
+                    <button type="button" class="btn btn-success" onclick="printTicket()"><i class="fas fa-print me-2"></i>Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full-Screen Payment Success Overlay -->
+    <div id="paymentSuccessOverlay" class="position-fixed top-0 start-0 w-100 h-100 d-none" style="background: rgba(0, 0, 0, 0.9); z-index: 1060;">
+        <div class="d-flex justify-content-center align-items-center h-100">
+            <div class="text-center text-white">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle" style="font-size: 5rem; color: #28a745; animation: checkmarkPulse 2s ease-in-out;"></i>
+                </div>
+                <h2 class="mb-3" id="paymentSuccessAmount">Payment of ₹840.00 Successful!</h2>
+                <p class="fs-5 mb-4" id="paymentSuccessPnr">PNR: KING987654</p>
+                <div class="mt-4">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="visually-hidden">Processing...</span>
+                    </div>
+                    <p class="mt-2">Generating your E-Ticket...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <!-- Hero Section -->
+            <section class="hero" id="home-hero">
+                <div class="overlay">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h1 class="display-4 mb-4">Book Your Bus Tickets Easily</h1>
+                                <form class="bg-white p-4 rounded shadow" id="searchForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-3">
+                                            <label for="fromCity" class="form-label">From City</label>
+                                            <input type="text" class="form-control" id="fromCity" list="fromCities" placeholder="Enter city" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="toCity" class="form-label">To City</label>
+                                            <input type="text" class="form-control" id="toCity" list="toCities" placeholder="Enter city" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="journeyDate" class="form-label">Date of Journey</label>
+                                            <input type="date" class="form-control" id="journeyDate" min="" required>
+                                        </div>
+                                        <div class="col-md-3 d-flex align-items-end">
+                                            <button type="submit" class="btn btn-primary w-100" style="background-color: #d32f2f; border-color: #d32f2f; font-weight: 600; box-shadow: 0 0 20px rgba(211, 47, 47, 0.4);">Search Buses</button>
+                                        </div>
+                                    </div>
+                                </form>
+                        <datalist id="fromCities"></datalist>
+                        <datalist id="toCities"></datalist>
+                </div>
+            </section>
+
+            <!-- Featured Routes -->
+            <section class="featured-routes py-5" id="home-featured">
+                <div class="container">
+                    <h2 class="text-center mb-4">Featured Routes</h2>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Chennai to Bangalore</h5>
+                                    <p class="card-text">Starting from ₹1500</p>
+                                    <button class="btn btn-primary" style="background-color: #d32f2f; border-color: #d32f2f; box-shadow: 0 0 15px rgba(211, 47, 47, 0.4);">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Mumbai to Pune</h5>
+                                    <p class="card-text">Starting from ₹4000</p>
+                                    <button class="btn btn-primary" style="background-color: #d32f2f; border-color: #d32f2f; box-shadow: 0 0 15px rgba(211, 47, 47, 0.4);">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Delhi to Jaipur</h5>
+                                    <p class="card-text">Starting from ₹3000</p>
+                                    <button class="btn btn-primary" style="background-color: #d32f2f; border-color: #d32f2f; box-shadow: 0 0 15px rgba(211, 47, 47, 0.4);">Book Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Results Section (Hidden initially) -->
+            <section class="search-results py-5 d-none" id="home-results">
+                <div class="container">
+                    <div class="row">
+                        <!-- Filters Sidebar -->
+                        <div class="col-lg-3">
+                            <div class="filters">
+                                <h5>Filters</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Bus Type</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="ac" checked>
+                                        <label class="form-check-label" for="ac">AC</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="nonAc" checked>
+                                        <label class="form-check-label" for="nonAc">Non-AC</label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Departure Time</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="morning" checked>
+                                        <label class="form-check-label" for="morning">Morning (6AM - 12PM)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="afternoon" checked>
+                                        <label class="form-check-label" for="afternoon">Afternoon (12PM - 6PM)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="evening" checked>
+                                        <label class="form-check-label" for="evening">Evening (6PM - 12AM)</label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Amenities</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="wifi" checked>
+                                        <label class="form-check-label" for="wifi">Wi-Fi</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="water" checked>
+                                        <label class="form-check-label" for="water">Water</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Bus Listings -->
+                        <div class="col-lg-9">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5>Available Buses</h5>
+                                <button class="btn btn-outline-primary" id="sortPriceBtn">Sort by Price (Low to High)</button>
+                            </div>
+                            <div id="busList">
+                                <!-- Bus cards will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Popular Routes Section -->
+        <section class="popular-routes py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">Popular Routes</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Chennai ↔ Bangalore</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Chennai ↔ Madurai</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Chennai ↔ Coimbatore</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Chennai ↔ Hyderabad</h5>
+                            </div>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Manage Bookings Section -->
+    <section id="manage" class="section">
+            <div class="container py-5">
+                <h2 class="text-center mb-4">Manage Your Bookings</h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="bg-white p-4 rounded shadow">
+                            <form id="manageForm">
+                                <div class="mb-3">
+                                    <label for="pnrNumber" class="form-label">PNR Number</label>
+                                    <input type="text" class="form-control" id="pnrNumber" placeholder="Enter your PNR number" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mobileNumber" class="form-label">Mobile Number</label>
+                                    <input type="tel" class="form-control" id="mobileNumber" placeholder="Enter your mobile number" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Retrieve Tickets</button>
+                            </form>
+                            <div id="manageResult" class="mt-3" style="display: none;">
+                                <div class="alert alert-success">
+                                    <h5>Booking Found!</h5>
+                                    <p>PNR: <span id="resultPnr"></span></p>
+                                    <p>Bus: King Express AC</p>
+                                    <p>Date: 30-Mar-2026</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="section">
+            <div class="container py-5">
+                <h2 class="text-center mb-4">Special Offers</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">SAVE20</h5>
+                                <p class="card-text">20% off on all bookings</p>
+                                <button class="btn btn-primary">Copy Code</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">NATIONAL50</h5>
+                                <p class="card-text">50% off on national routes</p>
+                                <button class="btn btn-primary">Copy Code</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">GROUP15</h5>
+                                <p class="card-text">15% off for group bookings</p>
+                                <button class="btn btn-primary">Copy Code</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">WEEKEND25</h5>
+                                <p class="card-text">25% off on weekend trips</p>
+                                <button class="btn btn-primary">Copy Code</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Refund Status Section -->
+    <section id="refund" class="section">
+            <div class="container py-5">
+                <h2 class="text-center mb-4">Check Refund Status</h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="bg-white p-4 rounded shadow">
+                            <form id="refundForm">
+                                <div class="mb-3">
+                                    <label for="refundPnr" class="form-label">PNR Number</label>
+                                    <input type="text" class="form-control" id="refundPnr" placeholder="Enter PNR for refund check" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Check Status</button>
+                            </form>
+                            <div id="refundResult" class="mt-3" style="display: none;">
+                                <div class="alert alert-info">
+                                    <h5>Refund Status</h5>
+                                    <p>Status: Processing</p>
+                                    <p>Amount: ₹500</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <!-- Why King Travels Section -->
+    <section class="why-king py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose King Travels?</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-rupee-sign fa-3x text-success mb-3"></i>
+                        <h5>Lowest Price</h5>
+                        <p>We guarantee the best rates with no hidden convenience fees.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                        <h5>24/7 Support</h5>
+                        <p>Our dedicated team is available around the clock to assist you.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-map-marker-alt fa-3x text-info mb-3"></i>
+                        <h5>Live Tracking</h5>
+                        <p>Track your bus in real-time via our integrated GPS system.</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                        <h5>Safe Travel</h5>
+                        <p>Verified professional drivers and sanitized, high-quality buses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>About Us</h5>
+                    <p>Your trusted partner for bus ticket booking.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p>Email: info@kingtravels.com</p>
+                    <p>Phone: +91 1234567890</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <a href="#" class="text-white me-3">Privacy Policy</a>
+                    <a href="#" class="text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Cities array
+        const cities = [
+            'Chennai', 'Coimbatore', 'Madurai', 'Trichy', 'Salem', 'Tirunelveli', 'Vellore', 'Erode',
+            'Tuticorin', 'Thanjavur', 'Bangalore', 'Hyderabad', 'Pondicherry', 'Kochi', 'Vijayawada',
+            'Hosur', 'Kumbakonam', 'Nagercoil', 'Karur', 'Dindigul'
+        ];
+
+        // Populate datalists
+        function populateDatalists() {
+            const fromDatalist = document.getElementById('fromCities');
+            const toDatalist = document.getElementById('toCities');
+            cities.forEach(city => {
+                const option1 = document.createElement('option');
+                option1.value = city;
+                fromDatalist.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = city;
+                toDatalist.appendChild(option2);
+            });
+        }
+
+        // Sample bus data with additional fields
+        const buses = [
+            {
+                name: 'King Express AC',
+                type: 'AC Sleeper',
+                departure: '08:00 AM',
+                arrival: '02:00 PM',
+                duration: '6h',
+                price: 600,
+                seatsLeft: 5,
+                amenities: ['Wi-Fi', 'Water', 'Charging'],
+                features: 'Top Rated'
+            },
+            {
+                name: 'Comfort Non-AC',
+                type: 'Non-AC Seater',
+                departure: '10:00 AM',
+                arrival: '04:00 PM',
+                duration: '6h',
+                price: 400,
+                seatsLeft: 12,
+                amenities: ['Water'],
+                features: ''
+            },
+            {
+                name: 'Luxury AC Sleeper',
+                type: 'AC Sleeper',
+                departure: '06:00 PM',
+                arrival: '12:00 AM',
+                duration: '6h',
+                price: 800,
+                seatsLeft: 8,
+                amenities: ['Wi-Fi', 'Water', 'Charging', 'TV'],
+                features: 'Fastest Route'
+            },
+            {
+                name: 'Volvo Multi-Axle',
+                type: 'Volvo Multi-Axle',
+                departure: '07:00 AM',
+                arrival: '01:00 PM',
+                duration: '6h',
+                price: 900,
+                seatsLeft: 15,
+                amenities: ['Wi-Fi', 'Water', 'Charging', 'AC'],
+                features: ''
+            },
+            {
+                name: 'Primo Class AC',
+                type: 'Primo Class',
+                departure: '09:00 AM',
+                arrival: '03:00 PM',
+                duration: '6h',
+                price: 750,
+                seatsLeft: 10,
+                amenities: ['Wi-Fi', 'Water', 'Charging', 'TV', 'AC'],
+                features: 'Luxury'
+            },
+            {
+                name: 'Express Seater',
+                type: 'Non-AC Seater',
+                departure: '11:00 AM',
+                arrival: '05:00 PM',
+                duration: '6h',
+                price: 350,
+                seatsLeft: 20,
+                amenities: ['Water'],
+                features: ''
+            },
+            {
+                name: 'Night Rider AC',
+                type: 'AC Sleeper',
+                departure: '10:00 PM',
+                arrival: '04:00 AM',
+                duration: '6h',
+                price: 850,
+                seatsLeft: 6,
+                amenities: ['Wi-Fi', 'Water', 'Charging', 'TV'],
+                features: 'Top Rated'
+            },
+            {
+                name: 'City Connect',
+                type: 'Non-AC Seater',
+                departure: '12:00 PM',
+                arrival: '06:00 PM',
+                duration: '6h',
+                price: 300,
+                seatsLeft: 18,
+                amenities: ['Water'],
+                features: ''
+            },
+            {
+                name: 'Premium Volvo',
+                type: 'Volvo Multi-Axle',
+                departure: '08:30 AM',
+                arrival: '02:30 PM',
+                duration: '6h',
+                price: 950,
+                seatsLeft: 12,
+                amenities: ['Wi-Fi', 'Water', 'Charging', 'AC', 'TV'],
+                features: 'Fastest Route'
+            },
+            {
+                name: 'Standard AC',
+                type: 'AC Seater',
+                departure: '01:00 PM',
+                arrival: '07:00 PM',
+                duration: '6h',
+                price: 500,
+                seatsLeft: 14,
+                amenities: ['Wi-Fi', 'Water', 'Charging'],
+                features: ''
+            }
+        ];
+
+        // Function to render bus listings
+        function renderBuses(filteredBuses) {
+            const busList = document.getElementById('busList');
+            busList.innerHTML = '';
+            filteredBuses.forEach(bus => {
+                // Add search data to bus object
+                bus.from = searchFromCity;
+                bus.to = searchToCity;
+                bus.date = searchJourneyDate;
+                
+                const card = document.createElement('div');
+                card.className = 'card bus-listing';
+                
+                // Amenities icons
+                const amenitiesHtml = bus.amenities.map(amenity => {
+                    let icon = '';
+                    if (amenity === 'Wi-Fi') icon = 'fas fa-wifi';
+                    else if (amenity === 'Water') icon = 'fas fa-glass-water';
+                    else if (amenity === 'Charging') icon = 'fas fa-plug';
+                    else if (amenity === 'TV') icon = 'fas fa-tv';
+                    else if (amenity === 'AC') icon = 'fas fa-snowflake';
+                    return `<i class="${icon}" title="${amenity}"></i>`;
+                }).join(' ');
+                
+                // Seat counter
+                const seatCounter = bus.seatsLeft <= 5 ? `<span style="color: red; font-weight: bold;">Only ${bus.seatsLeft} seats left!</span>` : '';
+                
+                // Features badge
+                const featuresBadge = bus.features ? `<span class="badge bg-success">${bus.features}</span>` : '';
+                
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-4">
+                                <h6>${bus.name} (${bus.type}) ${featuresBadge}</h6>
+                                <div class="amenities">${amenitiesHtml}</div>
+                                ${seatCounter}
+                            </div>
+                            <div class="col-md-3">
+                                <p>${bus.departure} - ${bus.arrival}<br><small>${bus.duration}</small></p>
+                            </div>
+                            <div class="col-md-2">
+                                <p>₹${bus.price}</p>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-success view-seats-btn" data-bus='${JSON.stringify(bus)}'>View Seats</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                busList.appendChild(card);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateDatalists();
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('journeyDate').setAttribute('min', today);
+        });
+
+        // Sort by price
+        let sortAscending = true;
+        document.getElementById('sortPriceBtn').addEventListener('click', function() {
+            const sortedBuses = [...buses].sort((a, b) => sortAscending ? a.price - b.price : b.price - a.price);
+            renderBuses(sortedBuses);
+            sortAscending = !sortAscending;
+            this.textContent = `Sort by Price (${sortAscending ? 'Low to High' : 'High to Low'})`;
+        });
+
+        // Handle book button
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('book-btn')) {
+                const bus = JSON.parse(e.target.dataset.bus);
+                // Populate ticket modal
+                document.getElementById('ticketBus').textContent = bus.name;
+                document.getElementById('ticketTime').textContent = `${bus.departure} - ${bus.arrival}`;
+                document.getElementById('ticketAmount').textContent = bus.price;
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('ticketModal'));
+                modal.show();
+            }
+        });
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Capture search data
+            searchFromCity = document.getElementById('fromCity').value.trim();
+            searchToCity = document.getElementById('toCity').value.trim();
+            searchJourneyDate = document.getElementById('journeyDate').value;
+            
+            // Hide home sections
+            document.getElementById('home-hero').style.display = 'none';
+            document.getElementById('home-featured').style.display = 'none';
+            // Show results
+            document.getElementById('home-results').classList.remove('d-none');
+            // Render buses
+            renderBuses(buses);
+        });
+
+        // Filter functionality (basic)
+        document.querySelectorAll('.filters input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const acChecked = document.getElementById('ac').checked;
+                const nonAcChecked = document.getElementById('nonAc').checked;
+                let filtered = buses.filter(bus => {
+                    const isAc = bus.type.toLowerCase().includes('ac');
+                    if (isAc && !acChecked) return false;
+                    if (!isAc && !nonAcChecked) return false;
+                    return true;
+                });
+                // For simplicity, ignoring time and amenities filters in this demo
+                renderBuses(filtered);
+            });
+        });
+
+        // Manage Bookings Form
+        document.getElementById('manageForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pnr = document.getElementById('pnrNumber').value;
+            const mobile = document.getElementById('mobileNumber').value;
+            if (pnr && mobile) {
+                document.getElementById('resultPnr').textContent = pnr;
+                document.getElementById('manageResult').style.display = 'block';
+            }
+        });
+
+        // Refund Form
+        document.getElementById('refundForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pnr = document.getElementById('refundPnr').value;
+            if (pnr) {
+                document.getElementById('refundResult').style.display = 'block';
+            }
+        });
+
+        // Offers copy functionality
+        document.querySelectorAll('#offers .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const code = this.parentElement.querySelector('.card-title').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    alert('Code copied: ' + code);
+                });
+            });
+        });
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (email && password) {
+                // Close the login modal
+                const loginModalEl = document.getElementById('loginModal');
+                const loginModal = bootstrap.Modal.getInstance(loginModalEl);
+                if (loginModal) loginModal.hide();
+                
+                // Change the login button text
+                const loginBtn = document.getElementById('loginBtn');
+                loginBtn.textContent = 'Welcome, User';
+                loginBtn.disabled = true;
+                loginBtn.setAttribute('data-bs-toggle', '');
+                loginBtn.setAttribute('data-bs-target', '');
+                
+                // Hide signup button
+                document.getElementById('signupBtn').style.display = 'none';
+            } else {
+                alert('Please enter valid email and password');
+            }
+        });
+        
+        // Signup form handler
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const mobile = document.getElementById('signupMobile').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            
+            if (name && mobile && email && password) {
+                // Show toast notification
+                const toastEl = document.getElementById('authToast');
+                const toastMessage = document.getElementById('toastMessage');
+                toastMessage.innerHTML = '<strong>Registration Successful!</strong> Welcome to King Travels!';
+                const toast = new bootstrap.Toast(toastEl);
+                toast.show();
+                
+                // Close signup modal
+                const signupModalEl = document.getElementById('signupModal');
+                const signupModal = bootstrap.Modal.getInstance(signupModalEl);
+                if (signupModal) signupModal.hide();
+                
+                // Reset form
+                this.reset();
+                
+                // Update navbar
+                const loginBtn = document.getElementById('loginBtn');
+                loginBtn.textContent = 'Welcome, ' + name.split(' ')[0];
+                loginBtn.disabled = true;
+                document.getElementById('signupBtn').style.display = 'none';
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+
+        // Print ticket function
+        function printTicket() {
+            const printContent = document.getElementById('ticket-print-area').innerHTML;
+            const printWindow = window.open('', '_blank');
+
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>King Travels - E-Ticket</title>
+                        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                        <style>
+                            body { padding: 40px; font-family: 'Poppins', sans-serif; }
+                            .ticket-header { color: #d32f2f; border-bottom: 2px solid #d32f2f; margin-bottom: 20px; }
+                        </style>
+                    </head>
+                    <body>
+                        ${printContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+
+            // Wait for content to load then print and close
+            printWindow.onload = function() {
+                printWindow.print();
+                printWindow.close();
+            };
+        }
+
+        function downloadTicketPDF() {
+            // For demo purposes, we'll use a simple approach
+            // In a real application, you'd use a library like jsPDF or html2pdf
+            const ticketContent = document.getElementById('ticket-print-area').innerHTML;
+            const printWindow = window.open('', '_blank');
+
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>King Travels - E-Ticket</title>
+                        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                        <style>
+                            body { padding: 40px; font-family: 'Poppins', sans-serif; }
+                            .ticket-header { color: #d32f2f; border-bottom: 2px solid #d32f2f; margin-bottom: 20px; }
+                            @media print {
+                                body { padding: 20px; }
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        ${ticketContent}
+                        <div class="text-center mt-4">
+                            <p><small>This is a digital copy of your E-Ticket. Please save this for your records.</small></p>
+                        </div>
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+
+            // Wait for content to load then show save dialog
+            printWindow.onload = function() {
+                printWindow.print();
+                // Note: Actual PDF download would require additional libraries
+                alert('PDF download feature would be implemented with jsPDF library in production.');
+            };
+        }
+
+        // Placeholder for login/signup
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                // Hide login modal
+                const loginModalEl = document.getElementById('loginModal');
+                const loginModalInstance = bootstrap.Modal.getInstance(loginModalEl);
+                if (loginModalInstance) loginModalInstance.hide();
+                
+                // Show success toast
+                const toast = new bootstrap.Toast(document.getElementById('loginToast'));
+                toast.show();
+                
+                // Update navbar - hide login/signup buttons, show account dropdown
+                document.getElementById('loginBtn').classList.add('d-none');
+                document.getElementById('signupBtn').classList.add('d-none');
+                document.getElementById('accountDropdown').classList.remove('d-none');
+                
+                // Clear form
+                this.reset();
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Hide account dropdown, show login/signup buttons
+            document.getElementById('accountDropdown').classList.add('d-none');
+            document.getElementById('loginBtn').classList.remove('d-none');
+            document.getElementById('signupBtn').classList.remove('d-none');
+        });
+
+        // Seat selection functionality
+        let seatMap = {};
+        let selectedSeats = [];
+        let currentBus = null;
+        let lastPnr = null;
+        let passengerDetails = {};
+        
+        // Search data variables
+        let searchFromCity = '';
+        let searchToCity = '';
+        let searchJourneyDate = '';
+        let selectedBusTime = '';
+
+        function buildSeatConfig() {
+            seatMap = {};
+
+            // Lower Deck Seating (2x1)
+            const lowerDeck = document.getElementById('lowerDeckGrid');
+            lowerDeck.innerHTML = '';
+            for (let row = 1; row <= 10; row++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'seat-row d-flex justify-content-center mb-2';
+                for (let col = 0; col < 2; col++) {
+                    const seatNum = String.fromCharCode(65 + col) + row;
+                    seatMap[seatNum] = {
+                        deck: 'lower',
+                        category: row % 7 === 0 ? 'senior' : (row % 5 === 0 ? 'ladies' : 'standard'),
+                        selected: false,
+                        occupied: false
+                    };
+                    rowDiv.appendChild(createSeatDiv(seatNum));
+                }
+                lowerDeck.appendChild(rowDiv);
+            }
+
+            // Upper Deck Sleeper (2x1)
+            const upperDeck = document.getElementById('upperDeckGrid');
+            upperDeck.innerHTML = '';
+            for (let row = 1; row <= 10; row++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'seat-row d-flex justify-content-center mb-2';
+                for (let col = 0; col < 2; col++) {
+                    const seatNum = String.fromCharCode(67 + col) + row; // C/D
+                    seatMap[seatNum] = {
+                        deck: 'upper',
+                        category: row % 6 === 0 ? 'ladies' : (row % 4 === 0 ? 'senior' : 'standard'),
+                        selected: false,
+                        occupied: false
+                    };
+                    rowDiv.appendChild(createSeatDiv(seatNum));
+                }
+                upperDeck.appendChild(rowDiv);
+            }
+
+            selectedSeats = [];
+            updateBookingSummary();
+        }
+
+        function createSeatDiv(seatNum) {
+            const seatObj = seatMap[seatNum];
+            const seatDiv = document.createElement('div');
+            seatDiv.className = `seat seat-${seatObj.category} seat-${seatObj.deck}`;
+            seatDiv.textContent = seatNum;
+            seatDiv.dataset.seat = seatNum;
+            if (seatObj.occupied) seatDiv.classList.add('occupied');
+            seatDiv.addEventListener('click', toggleSeat);
+            return seatDiv;
+        }
+
+        function getSeatLabel(seatObj) {
+            const catLabel = seatObj.category === 'ladies' ? 'Ladies' : seatObj.category === 'senior' ? 'Senior Citizen' : 'Standard';
+            const typeLabel = seatObj.deck === 'upper' ? 'Sleeper' : 'Seat';
+            return `${catLabel} ${typeLabel}`;
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('view-seats-btn')) {
+                currentBus = JSON.parse(e.target.dataset.bus);
+                selectedBusTime = currentBus.departure;
+                buildSeatConfig();
+                document.getElementById('summaryBus').textContent = currentBus.name;
+                document.getElementById('confirmBooking').disabled = false;
+                document.getElementById('confirmBooking').textContent = 'Confirm Booking';
+                const seatModal = new bootstrap.Modal(document.getElementById('seatModal'));
+                seatModal.show();
+            }
+        });
+
+        function toggleSeat(e) {
+            const seatNum = e.target.dataset.seat;
+            const seatObj = seatMap[seatNum];
+            if (!seatObj || seatObj.occupied) return;
+
+            seatObj.selected = !seatObj.selected;
+            e.target.classList.toggle('selected', seatObj.selected);
+
+            selectedSeats = Object.keys(seatMap).filter(key => seatMap[key].selected);
+            updateBookingSummary();
+        }
+
+        function updateBookingSummary() {
+            const count = selectedSeats.length;
+            const basePrice = currentBus ? currentBus.price : 0;
+            document.getElementById('summarySeats').textContent = count > 0 ? selectedSeats.join(', ') : 'None';
+            document.getElementById('summaryPrice').textContent = formatMoney(count * basePrice);
+        }
+
+        function formatMoney(amount) {
+            return amount.toFixed(2);
+        }
+
+        document.getElementById('confirmBooking').addEventListener('click', function() {
+            if (selectedSeats.length === 0) {
+                alert('Please select at least one seat');
+                return;
+            }
+
+            // Populate passenger modal with booking summary
+            document.getElementById('summaryBusName').textContent = currentBus ? currentBus.name : 'N/A';
+            document.getElementById('summaryRoute').textContent = currentBus ? `${currentBus.from} to ${currentBus.to}` : 'N/A';
+            document.getElementById('summaryDate').textContent = currentBus ? currentBus.date : 'N/A';
+            document.getElementById('summarySeatsList').textContent = selectedSeats.join(', ');
+
+            const baseFare = selectedSeats.length * (currentBus ? currentBus.price : 0);
+            const gst = Number((baseFare * 0.05).toFixed(2));
+            const total = Number((baseFare + gst).toFixed(2));
+            document.getElementById('summaryTotal').textContent = formatMoney(total);
+
+            // Show passenger modal
+            const passengerModal = new bootstrap.Modal(document.getElementById('passengerModal'));
+            passengerModal.show();
+        });
+
+        // Proceed to Payment from Passenger Modal
+        document.getElementById('proceedToPayment').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const form = document.getElementById('passengerForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Store passenger details
+            passengerDetails = {
+                name: document.getElementById('passengerName').value,
+                age: document.getElementById('passengerAge').value,
+                gender: document.getElementById('passengerGender').value,
+                email: document.getElementById('passengerEmail').value,
+                mobile: document.getElementById('passengerMobile').value,
+                boardingPoint: document.getElementById('boardingPoint').value,
+                droppingPoint: document.getElementById('droppingPoint').value
+            };
+
+            // Calculate amounts
+            const baseFare = selectedSeats.length * (currentBus ? currentBus.price : 0);
+            const gst = Number((baseFare * 0.05).toFixed(2));
+            const total = Number((baseFare + gst).toFixed(2));
+
+            // Populate payment modal
+            document.getElementById('paymentTotalAmount').textContent = formatMoney(total);
+            document.getElementById('payAmount').textContent = formatMoney(total);
+
+            // Hide passenger modal and show payment modal
+            const passengerModalEl = document.getElementById('passengerModal');
+            const passengerModalInstance = bootstrap.Modal.getInstance(passengerModalEl);
+            if (passengerModalInstance) passengerModalInstance.hide();
+
+            const paymentModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+            paymentModal.show();
+        });
+
+        // Payment processing
+        document.getElementById('payNowBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const paySpinner = document.getElementById('paymentSpinner');
+            this.disabled = true;
+            paySpinner.classList.remove('d-none');
+            this.textContent = 'Processing Payment...';
+
+            // Generate PNR
+            lastPnr = 'KING' + Date.now().toString().slice(-9);
+
+            // Step 1: After 2 seconds, hide payment modal and show success confirmation
+            setTimeout(() => {
+                // Hide payment modal completely
+                const paymentModalEl = document.getElementById('paymentModal');
+                const paymentModalInstance = bootstrap.Modal.getInstance(paymentModalEl);
+                if (paymentModalInstance) paymentModalInstance.hide();
+
+                // Show payment success confirmation overlay
+                const totalAmount = document.getElementById('paymentTotalAmount').textContent;
+                document.getElementById('paymentSuccessAmount').textContent = `Payment of ₹${totalAmount} Successful!`;
+                document.getElementById('paymentSuccessPnr').textContent = `PNR: ${lastPnr}`;
+                document.getElementById('paymentSuccessOverlay').classList.remove('d-none');
+
+                // Step 2: After another 1.5 seconds, transition to E-Ticket
+                setTimeout(() => {
+                    document.getElementById('paymentSuccessOverlay').classList.add('d-none');
+
+                    // Generate QR code with PNR
+                    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(lastPnr)}`;
+                    document.getElementById('qrCodeImage').src = qrUrl;
+
+                    // Populate ticket details
+                    document.getElementById('ticketPnrDisplay').textContent = lastPnr;
+                    document.getElementById('ticketPassengerDisplay').textContent = passengerDetails.name;
+                    document.getElementById('ticketAgeGenderDisplay').textContent = `${passengerDetails.age} / ${passengerDetails.gender}`;
+                    document.getElementById('ticketEmailDisplay').textContent = passengerDetails.email;
+                    document.getElementById('ticketMobileDisplay').textContent = passengerDetails.mobile;
+                    document.getElementById('ticketBusDisplay').textContent = currentBus ? currentBus.name : 'N/A';
+                    
+                    // Format and set From/To from search data
+                    document.getElementById('ticketFromDisplay').textContent = searchFromCity || 'N/A';
+                    document.getElementById('ticketToDisplay').textContent = searchToCity || 'N/A';
+                    
+                    // Format and set Boarding/Dropping from passenger form
+                    document.getElementById('ticketBoardingDisplay').textContent = passengerDetails.boardingPoint || 'N/A';
+                    document.getElementById('ticketDroppingDisplay').textContent = passengerDetails.droppingPoint || 'N/A';
+                    
+                    // Format date as DD-MM-YYYY
+                    const dateObj = new Date(searchJourneyDate);
+                    const formattedDate = dateObj.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '-');
+                    document.getElementById('ticketDateDisplay').textContent = formattedDate || 'N/A';
+                    
+                    // Set time from bus departure
+                    document.getElementById('ticketTimeDisplay').textContent = selectedBusTime || 'N/A';
+                    
+                    document.getElementById('ticketSeatDisplay').textContent = selectedSeats.join(', ');
+                    document.getElementById('ticketAmountDisplay').textContent = document.getElementById('paymentTotalAmount').textContent;
+
+                    // Show E-Ticket modal
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+
+                    // Hide seat modal
+                    const seatModalEl = document.getElementById('seatModal');
+                    const seatModalInstance = bootstrap.Modal.getInstance(seatModalEl);
+                    if (seatModalInstance) seatModalInstance.hide();
+
+                    // Reset payment button
+                    paySpinner.classList.add('d-none');
+                    document.getElementById('payNowBtn').disabled = false;
+                    document.getElementById('payNowBtn').innerHTML = 'Pay ₹<span id="payAmount">' + document.getElementById('payAmount').textContent + '</span>';
+                }, 1500);
+            }, 2000);
+        });
+
+        // UPI payment options
+        document.querySelectorAll('.payment-option').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' ';
+                }
+                formattedValue += value[i];
+            }
+            e.target.value = formattedValue;
+        });
+
+        // Expiry date formatting
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('downloadTicketBtn').addEventListener('click', function() {
+            printTicket();
+        });
+
+        // Initialize tooltips/modals if needed
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("King Travels System Ready");
+        });
+    </script>
+</body>
+</html>

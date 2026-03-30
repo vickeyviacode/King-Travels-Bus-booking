@@ -1,0 +1,674 @@
+/* =============================================
+   KING Travels - Modern Bus Booking Website
+   Color Palette & Styling
+   ============================================= */
+
+/* Color Variables */
+:root {
+    --travel-red: #d32f2f;
+    --charcoal: #2d2d2d;
+    --off-white: #f4f4f4;
+    --white: #ffffff;
+    --light-grey: #e0e0e0;
+    --dark-grey: #666666;
+    --green-selected: #4caf50;
+    --transition: all 0.3s ease;
+}
+
+/* Typography */
+* {
+    font-family: 'Poppins', 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--off-white);
+    color: var(--charcoal);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--charcoal);
+    font-weight: 600;
+    text-align: center;
+}
+
+p {
+    color: var(--dark-grey);
+}
+
+/* =============================================
+   HERO SECTION - Search Bar
+   ============================================= */
+
+.hero-search {
+    background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, rgba(45, 45, 45, 0.1) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(211, 47, 47, 0.2);
+}
+
+.hero-search .form-control {
+    border-radius: 8px;
+    border: 1px solid var(--light-grey);
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.hero-search .form-control:focus {
+    border-color: var(--travel-red);
+    box-shadow: 0 0 0 0.2rem rgba(211, 47, 47, 0.25);
+    color: var(--charcoal);
+}
+
+.hero-search label {
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* =============================================
+   BUS CARDS
+   ============================================= */
+
+.bus-card {
+    background-color: var(--white);
+    border: 1px solid var(--light-grey);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.bus-card:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    border-color: var(--travel-red);
+}
+
+.bus-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--light-grey);
+}
+
+.bus-card-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin: 0;
+}
+
+.bus-card-type {
+    display: inline-block;
+    background-color: var(--travel-red);
+    color: var(--white);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.bus-card-content {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.bus-card-time,
+.bus-card-duration,
+.bus-card-price {
+    text-align: center;
+}
+
+.bus-card-time {
+    flex: 1;
+    min-width: 120px;
+}
+
+.bus-card-time-label {
+    font-size: 0.8rem;
+    color: var(--dark-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bus-card-time-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin: 0.5rem 0;
+}
+
+.bus-card-duration {
+    flex: 1;
+    min-width: 100px;
+}
+
+.bus-card-duration-label {
+    font-size: 0.8rem;
+    color: var(--dark-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bus-card-duration-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--travel-red);
+    margin: 0.5rem 0;
+}
+
+.bus-card-price {
+    flex: 1;
+    min-width: 100px;
+}
+
+.bus-card-price-label {
+    font-size: 0.8rem;
+    color: var(--dark-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bus-card-price-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--travel-red);
+    margin: 0.5rem 0;
+}
+
+.bus-card-amenities {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.amenity-tag {
+    background-color: var(--off-white);
+    color: var(--charcoal);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    border: 1px solid var(--light-grey);
+}
+
+/* =============================================
+   SEAT LAYOUT - Seat Selection Grid
+   ============================================= */
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background-color: var(--white);
+    border-radius: 10px;
+    border: 1px solid var(--light-grey);
+}
+
+.seat {
+    width: 40px;
+    height: 40px;
+    background-color: var(--light-grey);
+    border: 1px solid var(--dark-grey);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--charcoal);
+    transition: var(--transition);
+}
+
+.seat:hover:not(.seat-occupied) {
+    background-color: #d0d0d0;
+    transform: scale(1.1);
+}
+
+.seat.selected {
+    background-color: var(--green-selected);
+    border-color: var(--green-selected);
+    color: var(--white);
+}
+
+.seat.selected:hover {
+    background-color: #45a049;
+}
+
+.seat.occupied {
+    background-color: #555555;
+    border-color: #555555;
+    color: var(--white);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.seat.occupied:hover {
+    transform: none;
+    background-color: #555555;
+}
+
+/* Special categories */
+.seat-ladies {
+    background-color: #ffb6c1;
+    border-color: #ff8da6;
+    color: #3a3a3a;
+}
+
+.seat-senior {
+    background-color: #8ac7f4;
+    border-color: #5a9fce;
+    color: #1b1b1b;
+}
+
+.seat-standard {
+    background-color: var(--light-grey);
+    border-color: var(--dark-grey);
+    color: var(--charcoal);
+}
+
+.seat-upper {
+    height: 70px;
+    line-height: 70px;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+
+.btn-book {
+    background-color: var(--travel-red);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 20px rgba(211, 47, 47, 0.4);
+}
+
+.btn-book:hover {
+    background-color: #c62c2c;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(211, 47, 47, 0.6), 0 8px 16px rgba(211, 47, 47, 0.3);
+}
+
+.btn-book:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.2);
+}
+
+.btn-book:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Secondary button variant */
+.btn-secondary-custom {
+    background-color: var(--charcoal);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-secondary-custom:hover {
+    background-color: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(45, 45, 45, 0.3);
+}
+
+/* =============================================
+   FILTER SECTION
+   ============================================= */
+
+.filter-group {
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--light-grey);
+    margin-bottom: 1.5rem;
+}
+
+.filter-group h5 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--charcoal);
+}
+
+.filter-group .form-check {
+    margin-bottom: 0.75rem;
+}
+
+.filter-group .form-check-input {
+    border-color: var(--light-grey);
+    cursor: pointer;
+}
+
+.filter-group .form-check-input:checked {
+    background-color: var(--travel-red);
+    border-color: var(--travel-red);
+}
+
+.filter-group .form-check-input:focus {
+    border-color: var(--travel-red);
+    box-shadow: 0 0 0 0.2rem rgba(211, 47, 47, 0.25);
+}
+
+.filter-group .form-check-label {
+    cursor: pointer;
+    color: var(--charcoal);
+    font-weight: 500;
+}
+
+/* =============================================
+   CARDS & FEATURED ROUTES
+   ============================================= */
+
+.featured-card {
+    background-color: var(--white);
+    border: none;
+    border-left: 5px solid var(--travel-red);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: var(--transition);
+    height: 100%;
+}
+
+.featured-card:hover {
+    box-shadow: 0 16px 32px rgba(211, 47, 47, 0.2);
+    transform: translateY(-12px);
+}
+
+.featured-card .card-body {
+    padding: 1.5rem;
+}
+
+.featured-card h5 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.featured-card p {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* =============================================
+   POPULAR ROUTES SECTION
+   ============================================= */
+
+.popular-routes {
+    background-color: #f8f9fa;
+}
+
+.popular-routes .card {
+    border: none;
+    border-left: 5px solid var(--travel-red);
+    background-color: var(--white);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.popular-routes .card:hover {
+    box-shadow: 0 16px 32px rgba(211, 47, 47, 0.2);
+    transform: translateY(-8px);
+}
+
+.popular-routes .card-body {
+    padding: 2rem 1.5rem;
+}
+
+.popular-routes .card-title {
+    color: var(--charcoal);
+    font-weight: 600;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+
+.footer-section {
+    background-color: var(--charcoal);
+    color: var(--white);
+    padding: 2rem 0;
+}
+
+.footer-section h5 {
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.footer-section p {
+    color: #b0b0b0;
+    font-size: 0.9rem;
+}
+
+.footer-section a {
+    color: var(--travel-red);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+.social-links a:hover {
+    color: var(--travel-red);
+}
+
+/* =============================================
+   RESPONSIVE DESIGN
+   ============================================= */
+
+@media (max-width: 768px) {
+    .bus-card-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .bus-card-time,
+    .bus-card-duration,
+    .bus-card-price {
+        width: 100%;
+    }
+
+    .hero-search {
+        padding: 1.5rem;
+    }
+
+    .hero-search .form-control {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(auto-fit, minmax(35px, 1fr));
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    .seat {
+        width: 35px;
+        height: 35px;
+        font-size: 0.7rem;
+    }
+
+    .btn-book {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .bus-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bus-card-name {
+        margin-bottom: 0.5rem;
+    }
+
+    .bus-card-content {
+        gap: 0.5rem;
+    }
+
+    .seat-grid {
+        grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+        gap: 0.4rem;
+        padding: 0.75rem;
+    }
+
+    .seat {
+        width: 30px;
+        height: 30px;
+        font-size: 0.65rem;
+    }
+
+    .hero-search {
+        padding: 1rem;
+    }
+
+    .bus-card {
+        padding: 1rem;
+    }
+}
+
+/* =============================================
+   SCROLLBAR STYLING (Modern Browsers)
+   ============================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--off-white);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--travel-red);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c62c2c;
+}
+
+/* =============================================
+   UTILITY CLASSES
+   ============================================= */
+
+.text-travel-red {
+    color: var(--travel-red);
+}
+
+.text-charcoal {
+    color: var(--charcoal);
+}
+
+.bg-travel-red {
+    background-color: var(--travel-red);
+}
+
+.bg-off-white {
+    background-color: var(--off-white);
+}
+
+.shadow-subtle {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-medium {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.rounded-standard {
+    border-radius: 10px;
+}
+/* Seat Categories */
+.seat { width: 35px; height: 35px; border: 1px solid #ccc; cursor: pointer; display: inline-block; margin: 5px; text-align: center; line-height: 35px; font-size: 10px; border-radius: 4px; }
+.sleeper { width: 35px; height: 70px; line-height: 70px; } /* Sleepers are longer */
+
+.seat-ladies { border: 2px solid #e91e63; color: #e91e63; background: #fce4ec; }
+.seat-senior { border: 2px solid #1976d2; color: #1976d2; background: #e3f2fd; }
+.selected { background-color: #4caf50 !important; color: white !important; }
+.booked { background-color: #d1d1d1; cursor: not-allowed; }
+.payment-success-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+.checkmark-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: #4caf50;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+    color: white;
+}
+
+.route-card {
+    background-color: #ffffff;
+    border-left: 5px solid #d32f2f;
+    transition: transform 0.3s ease;
+}
+
+.route-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
